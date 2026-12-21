@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Aussies | Clara's Aussies</title>
+  <meta name="description" content="My Aussies | Clara's Aussies – a small business focused on Australian Shepherd puppies.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- Variables ---------- */
+    :root {
+      --orange:       #F9A15B;   /* light orange */
+      --orange-deep:  #F58A3A;
+      --peach:        #FFF1E4;   /* very light orange tint */
+      --blue-deep:    #1D4E89;
+      --blue:         #3B82C4;
+      --blue-light:   #DCEBFA;
+      --white:        #FFFFFF;
+      --ink:          #1F2D3D;
+      --muted:        #5E6E82;
+      --shadow:       0 12px 32px rgba(29, 78, 137, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ---------- Sticky navigation ---------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--blue-light);
+    }
+    .nav {
+      width: min(1200px, 92%); margin-inline: auto;
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 70px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 1.25rem; color: var(--blue-deep);
+    }
+    .logo svg { width: 30px; height: 30px; fill: var(--orange-deep); }
+    .logo span { color: var(--orange-deep); }
+
+    .nav-links { display: flex; gap: 4px; }
+    .nav-links a {
+      display: block; padding: 9px 18px; border-radius: 999px;
+      font-size: .95rem; font-weight: 500; color: var(--blue-deep);
+      transition: background .2s ease, color .2s ease;
+    }
+    .nav-links a:hover { background: var(--peach); }
+    .nav-links a.active { background: var(--orange); color: var(--white); }
+
+    .nav-toggle {
+      display: none; background: none; border: 0; cursor: pointer;
+      width: 44px; height: 44px; padding: 10px;
+    }
+    .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after {
+      content: ""; display: block; height: 3px; width: 100%;
+      background: var(--blue-deep); border-radius: 3px; position: relative;
+    }
+    .nav-toggle span::before { position: absolute; top: -8px; }
+    .nav-toggle span::after  { position: absolute; top: 8px; }
+
+    @media (max-width: 760px) {
+      .nav-toggle { display: block; }
+      .nav-links {
+        position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; padding: 12px 4%;
+        background: var(--white); border-bottom: 1px solid var(--blue-light);
+        display: none;
+      }
+      .nav-links.open { display: flex; }
+    }
+
+    /* ---------- Full-screen hero ---------- */
+    .hero {
+      position: relative;
+      width: 100%; height: 90vh; min-height: 480px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; color: var(--white);
+      padding: 0 5%;
+      /* Placeholder gradient. To use a photo instead, replace with:
+         background: linear-gradient(rgba(29,78,137,.35), rgba(29,78,137,.35)), url('images/hero.jpg') center/cover; */
+      background: linear-gradient(135deg, #F9A15B 0%, #F5B98A 35%, #7FB2E5 70%, #3B82C4 100%);
+    }
+    .hero h1 {
+      font-size: clamp(3rem, 9vw, 7rem);
+      font-weight: 800; line-height: 1.05; letter-spacing: -1px;
+      text-shadow: 0 4px 24px rgba(29, 78, 137, 0.25);
+    }
+    .hero p {
+      margin-top: 18px;
+      font-size: clamp(1.05rem, 2.2vw, 1.5rem);
+      font-weight: 300; letter-spacing: .5px;
+      text-shadow: 0 2px 12px rgba(29, 78, 137, 0.25);
+    }
+    .scroll-down {
+      position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+      width: 52px; height: 52px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.85);
+      display: grid; place-items: center;
+      animation: bounce 2s infinite;
+      transition: background .2s ease;
+    }
+    .scroll-down:hover { background: rgba(255,255,255,.2); }
+    .scroll-down svg { width: 22px; height: 22px; stroke: var(--white); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    @keyframes bounce {
+      0%, 100% { transform: translate(-50%, 0); }
+      50%      { transform: translate(-50%, 10px); }
+    }
+    @media (prefers-reduced-motion: reduce) { .scroll-down { animation: none; } }
+
+    /* ---------- Alternating scroll sections ---------- */
+    .row {
+      width: min(1200px, 92%); margin-inline: auto;
+      display: flex; align-items: center; gap: 64px;
+      padding: 100px 0;
+    }
+    .row .text  { flex: 6; }   /* 60% */
+    .row .image { flex: 4; }   /* 40% */
+    .row.reverse .image { flex: 4; }
+    .row.reverse .text  { flex: 6; }
+
+    .band-peach { background: var(--peach); }
+
+    .kicker {
+      display: inline-block; margin-bottom: 10px;
+      font-size: .8rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--orange-deep);
+    }
+    .row h2 {
+      font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 700; line-height: 1.15;
+      color: var(--blue-deep); margin-bottom: 20px;
+    }
+    .row p { font-size: 1.08rem; color: var(--muted); }
+
+    .bullets li {
+      position: relative; padding-left: 36px; margin-bottom: 16px;
+      font-size: 1.08rem; color: var(--muted);
+    }
+    .bullets li::before {
+      content: ""; position: absolute; left: 0; top: 8px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 0 5px var(--peach);
+    }
+    .bullets li strong { color: var(--blue-deep); font-weight: 600; }
+
+    /* Image placeholders */
+    .placeholder {
+      width: 100%; aspect-ratio: 4 / 3; border-radius: 24px;
+      display: flex; align-items: center; justify-content: center; flex-direction: column;
+      color: var(--white); font-weight: 500; font-size: .95rem; text-align: center;
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    .placeholder svg { width: 54px; height: 54px; stroke: rgba(255,255,255,.9); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 10px; }
+    .placeholder img { width: 100%; height: 100%; object-fit: cover; }
+    .ph-blue   { background: linear-gradient(145deg, var(--blue-deep), #6FA8DC); }
+    .ph-orange { background: linear-gradient(145deg, var(--orange-deep), #FFC999); }
+
+    @media (max-width: 820px) {
+      .row, .row.reverse { flex-direction: column; gap: 36px; padding: 70px 0; }
+      .row .text, .row .image { flex: none; width: 100%; }
+      /* keep image above text on mobile for the reversed row too */
+      .row.reverse .image { order: -1; }
+    }
+
+    /* ---------- Footer ---------- */
+    .site-footer {
+      background: var(--blue-deep); color: #D3E3F6;
+      padding: 40px 0;
+    }
+    .footer-inner {
+      width: min(1200px, 92%); margin-inline: auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-inner p { font-size: .92rem; }
+    .social { display: flex; gap: 12px; }
+    .social a {
+      width: 42px; height: 42px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: rgba(255,255,255,.12);
+      transition: background .2s ease, transform .2s ease;
+    }
+    .social a:hover { background: var(--orange); transform: translateY(-3px); }
+    .social svg { width: 20px; height: 20px; fill: none; stroke: var(--white); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    @media (max-width: 600px) { .footer-inner { justify-content: center; text-align: center; } }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============ 1. STICKY NAVIGATION ============ -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html" class="logo" aria-label="Clara's Aussies home">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <ellipse cx="14" cy="28" rx="7" ry="9"/><ellipse cx="27" cy="16" rx="7" ry="10"/>
+          <ellipse cx="42" cy="16" rx="7" ry="10"/><ellipse cx="53" cy="28" rx="7" ry="9"/>
+          <path d="M32 31c-9 0-18 9-18 17 0 6 5 8 10 8 3 0 5-1 8-1s5 1 8 1c5 0 10-2 10-8 0-8-9-17-18-17z"/>
+        </svg>
+        Clara's <span>Aussies</span>
+      </a>
+
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ 2. FULL-SCREEN HERO ============ -->
+    <section class="hero">
+      <h1>My Aussies</h1>
+      <p>Australian Shepherd puppies, raised with love.</p>
+
+      <a href="#about-site" class="scroll-down" aria-label="Scroll down">
+        <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+      </a>
+    </section>
+
+    <!-- ============ 3. SCROLL SECTION: 60% TEXT / 40% IMAGE ============ -->
+    <section id="about-site">
+      <div class="row">
+        <div class="text">
+          <span class="kicker">Welcome</span>
+          <h2>About This Site</h2>
+          <p>
+            Hi, I'm Clara! My Aussies is my small business surrounding the Australian
+            Shepherd puppies I raise and sell! This site is where you can get to know me and the dogs I love.
+            Take a look around, and don't hesitate to reach out with any questions.
+          </p>
+        </div>
+        <div class="image">
+          <div class="placeholder ph-blue">
+            <img src="images/puppy.jpg" alt="A smiling person holding an Australian Shepherd puppy outdoors">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. SCROLL SECTION: 40% IMAGE / 60% TEXT ============ -->
+    <section class="band-peach">
+      <div class="row reverse">
+        <div class="image">
+          <div class="placeholder ph-orange">
+            <img src="images/dogs.jpg" alt="Two Australian Shepherds cuddling on the floor" style="object-position: center 70%;">
+          </div>
+        </div>
+        <div class="text">
+          <span class="kicker">Explore</span>
+          <h2>What You Will Find Here</h2>
+          <ul class="bullets">
+            <li><strong>About:</strong> My story and journey raising these sweet pups! Along with how we do things at Clara's Aussies.</li>
+            <li><strong>Portfolio:</strong> A closer look at the Aussies I raise and the work featured here!</li>
+            <li><strong>Gallery &amp; Contact:</strong> Plenty of Aussie photos to enjoy, and an easy way to say hello!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ 5. FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; <span id="year">2026</span> Clara E. Raetz. All rights reserved.</p>
+
+      <div class="social">
+        <!-- Replace each href="#" with your real profile link -->
+        <a href="https://www.instagram.com/Clarasauss007/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        </a>
+        <a href="https://www.facebook.com/AUSS07CR" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1z"/></svg>
+        </a>
+        <a href="mailto:Ceraetz07@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    var toggle = document.querySelector('.nav-toggle');
+    var links  = document.getElementById('nav-links');
+    toggle.addEventListener('click', function () {
+      var open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

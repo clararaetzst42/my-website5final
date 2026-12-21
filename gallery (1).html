@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | Clara E. Raetz | Clara's Aussies</title>
+  <meta name="description" content="Photo gallery of Australian Shepherds from Clara's Aussies.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- Variables (same as Home) ---------- */
+    :root {
+      --orange:       #F9A15B;
+      --orange-deep:  #F58A3A;
+      --peach:        #FFF1E4;
+      --blue-deep:    #1D4E89;
+      --blue:         #3B82C4;
+      --blue-light:   #DCEBFA;
+      --white:        #FFFFFF;
+      --ink:          #1F2D3D;
+      --muted:        #5E6E82;
+      --shadow:       0 12px 32px rgba(29, 78, 137, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ---------- Sticky navigation (same as Home) ---------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--blue-light);
+    }
+    .nav {
+      width: min(1200px, 92%); margin-inline: auto;
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 70px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 1.25rem; color: var(--blue-deep);
+    }
+    .logo svg { width: 30px; height: 30px; fill: var(--orange-deep); }
+    .logo span { color: var(--orange-deep); }
+
+    .nav-links { display: flex; gap: 4px; }
+    .nav-links a {
+      display: block; padding: 9px 18px; border-radius: 999px;
+      font-size: .95rem; font-weight: 500; color: var(--blue-deep);
+      transition: background .2s ease, color .2s ease;
+    }
+    .nav-links a:hover { background: var(--peach); }
+    .nav-links a.active { background: var(--orange); color: var(--white); }
+
+    /* Mobile menu button – pure CSS (no JavaScript on this page) */
+    .nav-check {
+      position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none;
+    }
+    .nav-toggle {
+      display: none; cursor: pointer;
+      width: 44px; height: 44px; padding: 10px;
+    }
+    .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after {
+      content: ""; display: block; height: 3px; width: 100%;
+      background: var(--blue-deep); border-radius: 3px; position: relative;
+    }
+    .nav-toggle span::before { position: absolute; top: -8px; }
+    .nav-toggle span::after  { position: absolute; top: 8px; }
+    .nav-check:focus-visible + .nav-toggle { outline: 3px solid var(--orange); border-radius: 8px; }
+
+    @media (max-width: 760px) {
+      .nav-toggle { display: block; }
+      .nav-links {
+        position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; padding: 12px 4%;
+        background: var(--white); border-bottom: 1px solid var(--blue-light);
+        display: none;
+      }
+      .nav-check:checked ~ .nav-links { display: flex; }
+    }
+
+    /* ---------- Footer (same as Home) ---------- */
+    .site-footer {
+      background: var(--blue-deep); color: #D3E3F6;
+      padding: 40px 0;
+    }
+    .footer-inner {
+      width: min(1200px, 92%); margin-inline: auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-inner p { font-size: .92rem; }
+    .social { display: flex; gap: 12px; }
+    .social a {
+      width: 42px; height: 42px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: rgba(255,255,255,.12);
+      transition: background .2s ease, transform .2s ease;
+    }
+    .social a:hover { background: var(--orange); transform: translateY(-3px); }
+    .social svg { width: 20px; height: 20px; fill: none; stroke: var(--white); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    @media (max-width: 600px) { .footer-inner { justify-content: center; text-align: center; } }
+
+    /* =========================================================
+       GALLERY PAGE STYLES
+       ========================================================= */
+
+    /* ---- Banner (100% wide, 300px tall) ---- */
+    .banner {
+      width: 100%; height: 300px;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; color: var(--white);
+      /* Placeholder gradient. To use a photo instead, replace with:
+         background: linear-gradient(rgba(29,78,137,.35), rgba(29,78,137,.35)), url('images/banner.jpg') center/cover; */
+      background: linear-gradient(135deg, #F9A15B 0%, #F5B98A 35%, #7FB2E5 70%, #3B82C4 100%);
+    }
+    .banner h1 {
+      font-size: clamp(2.6rem, 7vw, 4.8rem); font-weight: 800; letter-spacing: -1px;
+      text-shadow: 0 4px 24px rgba(29, 78, 137, 0.25);
+    }
+
+    /* ---- Masonry gallery (CSS columns, no JavaScript) ---- */
+    .gallery-wrap { width: min(1200px, 94%); margin: 0 auto; padding: 64px 0 80px; }
+
+    .masonry {
+      column-count: 4;
+      column-gap: 14px;
+    }
+
+    .photo {
+      position: relative;
+      display: block;
+      width: 100%;
+      margin: 0 0 14px;          /* gap between images */
+      border-radius: 14px;
+      overflow: hidden;
+      break-inside: avoid;       /* keeps each image whole inside its column */
+      -webkit-column-break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .h-tall   { height: 380px; }
+    .h-short  { height: 220px; }
+    .h-medium { height: 320px; }
+
+    /* Placeholder look */
+    .photo .ph {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center; flex-direction: column;
+      color: var(--white); font-weight: 500; font-size: .85rem;
+    }
+    .photo .ph svg { width: 40px; height: 40px; stroke: rgba(255,255,255,.9); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 6px; }
+    .c1 { background: linear-gradient(145deg, #F9A15B, #FFD2A8); }
+    .c2 { background: linear-gradient(145deg, #1D4E89, #6FA8DC); }
+    .c3 { background: linear-gradient(145deg, #3B82C4, #A9CEF0); }
+    .c4 { background: linear-gradient(145deg, #F58A3A, #FFC999); }
+
+    /* Real photos: <img src="images/photo1.jpg" alt="..."> fills the same box */
+    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Subtle dark hover overlay */
+    .photo::after {
+      content: ""; position: absolute; inset: 0;
+      background: rgba(11, 30, 56, 0.28);
+      opacity: 0; transition: opacity .3s ease;
+      pointer-events: none;
+    }
+    .photo:hover::after { opacity: 1; }
+
+    /* Fewer columns on smaller screens */
+    @media (max-width: 1000px) { .masonry { column-count: 3; } }
+    @media (max-width: 700px)  { .masonry { column-count: 2; } }
+    @media (max-width: 440px)  { .masonry { column-count: 1; } }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============ 1. NAVIGATION BAR ============ -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a href="index.html" class="logo" aria-label="Clara's Aussies home">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <ellipse cx="14" cy="28" rx="7" ry="9"/><ellipse cx="27" cy="16" rx="7" ry="10"/>
+          <ellipse cx="42" cy="16" rx="7" ry="10"/><ellipse cx="53" cy="28" rx="7" ry="9"/>
+          <path d="M32 31c-9 0-18 9-18 17 0 6 5 8 10 8 3 0 5-1 8-1s5 1 8 1c5 0 10-2 10-8 0-8-9-17-18-17z"/>
+        </svg>
+        Clara's <span>Aussies</span>
+      </a>
+
+      <input type="checkbox" id="nav-check" class="nav-check" aria-label="Toggle menu">
+      <label for="nav-check" class="nav-toggle" aria-hidden="true"><span></span></label>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ 2. BANNER ============ -->
+    <section class="banner">
+      <h1>My Gallery</h1>
+    </section>
+
+    <!-- ============ 3. MASONRY GALLERY (12 images) ============ -->
+    <!-- Photos are in the images folder as gallery-01.jpg to gallery-12.jpg. To swap one, replace the file or change its src below. -->
+    <section class="gallery-wrap" aria-label="Photo gallery">
+      <div class="masonry">
+
+        <figure class="photo h-tall">
+          <img src="images/gallery-01.jpg" alt="An Australian Shepherd resting on a leather recliner" style="object-position: center 45%;" loading="lazy">
+        </figure>
+
+        <figure class="photo h-short">
+          <img src="images/gallery-02.jpg" alt="An Australian Shepherd puppy lying on a brown blanket" style="object-position: 60% center;" loading="lazy">
+        </figure>
+
+        <figure class="photo h-medium">
+          <img src="images/gallery-03.jpg" alt="Close-up of a sleepy red merle Australian Shepherd puppy" style="object-position: center 30%;" loading="lazy">
+        </figure>
+
+        <figure class="photo h-tall">
+          <img src="images/gallery-04.jpg" alt="A merle Australian Shepherd resting in the grass with mountains behind" style="object-position: center 55%;" loading="lazy">
+        </figure>
+
+        <figure class="photo h-short">
+          <img src="images/gallery-05.jpg" alt="An Australian Shepherd lying on the carpet with a rainbow of light on its coat" style="object-position: 15% center;" loading="lazy">
+        </figure>
+
+        <figure class="photo h-medium">
+          <img src="images/gallery-06.jpg" alt="A playful Australian Shepherd puppy rolling over with a tennis ball" style="object-position: center 60%;" loading="lazy">
+        </figure>
+
+        <figure class="photo h-tall">
+          <img src="images/gallery-07.jpg" alt="An Australian Shepherd mom with her newborn puppies" style="object-position: center center;" loading="lazy">
+        </figure>
+
+        <figure class="photo h-short">
+          <img src="images/gallery-08.jpg" alt="A tri-color Australian Shepherd lying on a tile floor" style="object-position: 30% center;" loading="lazy">
+        </figure>
+
+        <figure class="photo h-medium">
+          <img src="images/gallery-09.jpg" alt="Australian Shepherd puppies playing in a sunny pen" style="object-position: 35% center;" loading="lazy">
+        </figure>
+
+        <figure class="photo h-tall">
+          <img src="images/gallery-10.jpg" alt="An Australian Shepherd sleeping on a pillow beside someone" style="object-position: center 30%;" loading="lazy">
+        </figure>
+
+        <figure class="photo h-short">
+          <img src="images/gallery-11.jpg" alt="Two Australian Shepherds waiting together at the vet" style="object-position: 50% center;" loading="lazy">
+        </figure>
+
+        <figure class="photo h-medium">
+          <img src="images/gallery-12.jpg" alt="A happy Australian Shepherd lying in the garden" style="object-position: center 45%;" loading="lazy">
+        </figure>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ 4. FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; 2026 Clara E. Raetz. All rights reserved.</p>
+
+      <div class="social">
+        <!-- Replace each href="#" with your real profile link -->
+        <a href="https://www.instagram.com/Clarasauss007/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        </a>
+        <a href="https://www.facebook.com/AUSS07CR" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1z"/></svg>
+        </a>
+        <a href="mailto:Ceraetz07@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
